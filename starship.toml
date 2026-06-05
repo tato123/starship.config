@@ -1,0 +1,79 @@
+# Modern powerline prompt
+
+format = """
+[╭─](bold dimmed white)[](fg:#1a1b26)[🚀 ](bg:#1a1b26 fg:white)[](bg:#7aa2f7 fg:#1a1b26)$directory[](bg:#bb9af7 fg:#7aa2f7)$git_branch$git_status[](bg:#e0af68 fg:#bb9af7)$python$nodejs$rust$golang$java$docker_context[](fg:#e0af68)$cmd_duration$fill$time$line_break[╰─](bold dimmed white)$character"""
+
+add_newline = true
+
+# ── Fill ──
+[fill]
+symbol = " "
+
+# ── Clock on the right ──
+[time]
+disabled = false
+format = "[](fg:#1a1b26)[  $time ](bg:#1a1b26 fg:#7aa2f7 bold)"
+time_format = "%H:%M"
+
+# ── Directory ──
+[directory]
+format = "[  $path ]($style)"
+style = "bg:#7aa2f7 fg:#1a1b26 bold"
+truncation_length = 4
+truncation_symbol = "…/"
+
+# ── Git branch ──
+[git_branch]
+format = "[  $branch ]($style)"
+symbol = ""
+style = "bg:#bb9af7 fg:#1a1b26 bold"
+
+# ── Git status ──
+[git_status]
+format = "[$all_status$ahead_behind]($style)"
+style = "bg:#bb9af7 fg:#1a1b26 bold"
+conflicted = "⚡"
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇕ "
+untracked = "? "
+stashed = "📦 "
+modified = "✏ ${count} "
+staged = "✅${count} "
+deleted = "🗑 "
+
+# ── Languages ──
+[python]
+format = "[  $version ]($style)"
+style = "bg:#e0af68 fg:#1a1b26 bold"
+
+[nodejs]
+format = "[  $version ]($style)"
+style = "bg:#e0af68 fg:#1a1b26 bold"
+
+[rust]
+format = "[  $version ]($style)"
+style = "bg:#e0af68 fg:#1a1b26 bold"
+
+[golang]
+format = "[  $version ]($style)"
+style = "bg:#e0af68 fg:#1a1b26 bold"
+
+[java]
+format = "[  $version ]($style)"
+style = "bg:#e0af68 fg:#1a1b26 bold"
+
+[docker_context]
+format = "[  $context ]($style)"
+style = "bg:#e0af68 fg:#1a1b26 bold"
+
+# ── Command duration ──
+[cmd_duration]
+format = "[ ⏱ $duration]($style)"
+style = "fg:#e0af68 bold"
+min_time = 2_000
+
+# ── Prompt character ──
+[character]
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold red)"
